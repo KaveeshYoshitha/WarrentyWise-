@@ -689,7 +689,7 @@ class Settings extends StatelessWidget {
                           const ListTile(
                             title: Text('WarrentyWise'),
                             subtitle: Text(
-                              'Version 1.0.1 · COM640 Advanced Mobile Development',
+                              'Version 1.0.2 · COM640 Advanced Mobile Development',
                             ),
                           ),
                           const Text(
