@@ -646,6 +646,7 @@ class Settings extends StatelessWidget {
         const SizedBox(height: 16),
         for (final topic in ['Help', 'About'])
           Card(
+            margin: EdgeInsets.only(top: topic == 'About' ? 12 : 0),
             child: ListTile(
               title: Text(topic),
               leading: Icon(
@@ -688,7 +689,7 @@ class Settings extends StatelessWidget {
                           const ListTile(
                             title: Text('WarrentyWise'),
                             subtitle: Text(
-                              'Version 1.0.0 · COM640 Advanced Mobile Development',
+                              'Version 1.0.1 · COM640 Advanced Mobile Development',
                             ),
                           ),
                           const Text(
@@ -715,19 +716,31 @@ class Threshold extends StatelessWidget {
     final form = GlobalKey<FormState>();
     int? value;
     return AlertDialog(
+      scrollable: true,
       title: const Text('Warning period'),
       content: Form(
         key: form,
-        child: TextFormField(
-          initialValue: '$days',
-          keyboardType: TextInputType.number,
-          decoration: const InputDecoration(labelText: 'Days'),
-          validator: (text) {
-            value = int.tryParse(text!.trim());
-            return value == null || value! < 1 || value! > 3650
-                ? 'Enter 1–3650 days'
-                : null;
-          },
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text('Days'),
+            const SizedBox(height: 8),
+            Semantics(
+              label: 'Days',
+              child: TextFormField(
+                initialValue: '$days',
+                keyboardType: TextInputType.number,
+                decoration: const InputDecoration(),
+                validator: (text) {
+                  value = int.tryParse(text!.trim());
+                  return value == null || value! < 1 || value! > 3650
+                      ? 'Enter 1–3650 days'
+                      : null;
+                },
+              ),
+            ),
+          ],
         ),
       ),
       actions: [

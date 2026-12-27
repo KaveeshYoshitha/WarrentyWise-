@@ -107,22 +107,22 @@ class _WelcomeState extends State<Welcome> {
   bool busy = false;
   static const slides = [
     (
-      Icons.verified_user_outlined,
+      'assets/onboarding/unboxing.webp',
       'Never lose a warranty again.',
       'Keep your purchases, receipts and expiry dates together on this device.',
     ),
     (
-      Icons.inventory_2_outlined,
+      'assets/onboarding/products.webp',
       'Organize products',
       'Group products by category and record their price, brand and serial number.',
     ),
     (
-      Icons.receipt_long_outlined,
+      'assets/onboarding/receipt.webp',
       'Save receipts',
       'Take a photo or choose an image from your gallery when you add a purchase.',
     ),
     (
-      Icons.event_available_outlined,
+      'assets/onboarding/calendar.webp',
       'Track expiry dates',
       'Active warranties have more than 30 days left. Expiring soon covers today through day 30. Past dates are expired.',
     ),
@@ -163,10 +163,14 @@ class _WelcomeState extends State<Welcome> {
             ),
             const SizedBox(height: 40),
             Card(
-              color: mint,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 72),
-                child: Icon(slide.$1, size: 100, color: primary),
+              clipBehavior: Clip.antiAlias,
+              child: AspectRatio(
+                aspectRatio: 1.5,
+                child: Image.asset(
+                  slide.$1,
+                  fit: BoxFit.cover,
+                  excludeFromSemantics: true,
+                ),
               ),
             ),
             const SizedBox(height: 32),
