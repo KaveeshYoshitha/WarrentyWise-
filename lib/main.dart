@@ -68,7 +68,12 @@ class _StartupState extends State<Startup> with WidgetsBindingObserver {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.verified_user_rounded, size: 76, color: primary),
+              Image.asset(
+                'assets/warrentywise_logo.png',
+                width: 112,
+                height: 112,
+                excludeFromSemantics: true,
+              ),
               Text(
                 'WarrentyWise',
                 style: Theme.of(context).textTheme.headlineLarge,
